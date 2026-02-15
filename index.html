@@ -52,6 +52,7 @@
                 linear-gradient(90deg, rgba(0, 255, 136, 0.03) 1px, transparent 1px);
             background-size: 50px 50px;
             pointer-events: none;
+            z-index: 1;
         }
         
         .page {
@@ -68,20 +69,28 @@
                 inset 0 0 60px rgba(0, 255, 136, 0.05);
             padding: 40px 35px;
             text-align: center;
-            opacity: 0;
-            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
-            display: flex;
+            display: none;
             flex-direction: column;
             justify-content: center;
             align-items: center;
             backdrop-filter: blur(10px);
-            transform: scale(0.9);
-            z-index: 10;
+            z-index: 1000;
         }
         
-        .page.active {
-            opacity: 1;
-            transform: scale(1);
+        .page.visible {
+            display: flex;
+            animation: pageIn 0.6s ease-out;
+        }
+        
+        @keyframes pageIn {
+            from {
+                opacity: 0;
+                transform: scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
         }
         
         .page h1, .page h2 {
@@ -128,32 +137,13 @@
             letter-spacing: 1px;
             cursor: pointer;
             margin-top: 20px;
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            transition: all 0.3s ease;
             color: var(--dark-bg);
             box-shadow: 
                 0 0 20px rgba(0, 255, 136, 0.5),
                 0 5px 15px rgba(0, 0, 0, 0.3);
             position: relative;
-            overflow: hidden;
-            z-index: 100;
-        }
-        
-        button::before {
-            content: '';
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            width: 0;
-            height: 0;
-            border-radius: 50%;
-            background: rgba(255, 255, 255, 0.3);
-            transform: translate(-50%, -50%);
-            transition: width 0.6s, height 0.6s;
-        }
-        
-        button:hover::before {
-            width: 300px;
-            height: 300px;
+            z-index: 10000;
         }
         
         button:hover {
@@ -169,13 +159,14 @@
         
         /* Estrellas flotantes */
         .star {
-            position: absolute;
+            position: fixed;
             color: var(--neon-pink);
             font-size: 20px;
             opacity: 0;
             animation: float-star 4s ease-in-out infinite;
             pointer-events: none;
             text-shadow: 0 0 10px var(--neon-pink);
+            z-index: 2;
         }
         
         @keyframes float-star {
@@ -197,13 +188,14 @@
         
         /* Corazones flotantes */
         .heart {
-            position: absolute;
+            position: fixed;
             color: var(--neon-pink);
             font-size: 25px;
             opacity: 0;
             animation: float-heart 5s ease-in-out infinite;
             pointer-events: none;
             filter: drop-shadow(0 0 8px var(--neon-pink));
+            z-index: 2;
         }
         
         @keyframes float-heart {
@@ -225,12 +217,14 @@
         
         /* Elementos decorativos tipo Feid/Álvaro Díaz */
         .deco-element {
-            position: absolute;
+            position: fixed;
             width: 100px;
             height: 100px;
             border-radius: 50%;
             opacity: 0.1;
             animation: pulse 3s ease-in-out infinite;
+            pointer-events: none;
+            z-index: 1;
         }
         
         .deco-element:nth-child(1) {
@@ -266,7 +260,7 @@
         
         /* Efecto de partículas */
         .particle {
-            position: absolute;
+            position: fixed;
             width: 3px;
             height: 3px;
             background: var(--neon-green);
@@ -274,6 +268,8 @@
             opacity: 0;
             animation: particle-float 3s linear infinite;
             box-shadow: 0 0 5px var(--neon-green);
+            pointer-events: none;
+            z-index: 2;
         }
         
         @keyframes particle-float {
@@ -314,99 +310,99 @@
     <div class="deco-element"></div>
     <div class="deco-element"></div>
     
-    <div id="page1" class="page">
+    <div id="page1" class="page visible">
         <h1>✨ Hola Nahomi ✨<br>tengo un mensaje súper importante para ti 💚</h1>
-        <button onclick="nextPage()">Dale 🔥</button>
+        <button id="btn1">Dale 🔥</button>
     </div>
     
     <div id="page2" class="page">
         <h2>Eres inteligente 🧠<br>aunque no haya visto tus apuntes,<br>se nota en cómo escribes</h2>
-        <button onclick="nextPage()">Siguiente ⭐</button>
+        <button id="btn2">Siguiente ⭐</button>
     </div>
     
     <div id="page3" class="page">
         <h2>Tu forma de ser es fuerte 💪<br>se siente hasta por la pantalla</h2>
-        <button onclick="nextPage()">Siguiente ⭐</button>
+        <button id="btn3">Siguiente ⭐</button>
     </div>
     
     <div id="page4" class="page">
         <h2>Bonita ✨<br>no hace falta verte para saberlo,<br>lo transmites</h2>
-        <button onclick="nextPage()">Siguiente ⭐</button>
+        <button id="btn4">Siguiente ⭐</button>
     </div>
     
     <div id="page5" class="page">
         <h2>Y graciosa 😄<br>siempre me sacas una sonrisa<br>sin querer</h2>
-        <button onclick="nextPage()">Siguiente ⭐</button>
+        <button id="btn5">Siguiente ⭐</button>
     </div>
     
     <div id="page6" class="page">
         <h2>Tu concentración al estudiar 📚<br>Nahomi, es admirable</h2>
-        <button onclick="nextPage()">Siguiente ⭐</button>
+        <button id="btn6">Siguiente ⭐</button>
     </div>
     
     <div id="page7" class="page">
         <h2>No cualquiera se mete<br>a instalar redes 🔌<br>tienes valor</h2>
-        <button onclick="nextPage()">Siguiente ⭐</button>
+        <button id="btn7">Siguiente ⭐</button>
     </div>
     
     <div id="page8" class="page">
         <h2>Y cuando acabes,<br>vas a saber conectar<br>más que cables 💫</h2>
-        <button onclick="nextPage()">Siguiente ⭐</button>
+        <button id="btn8">Siguiente ⭐</button>
     </div>
     
     <div id="page9" class="page">
         <h2>Te imagino con la bata de trabajo 👷‍♀️<br>orgullosa de cada paso</h2>
-        <button onclick="nextPage()">Siguiente ⭐</button>
+        <button id="btn9">Siguiente ⭐</button>
     </div>
     
     <div id="page10" class="page">
         <h2>Ya eres ejemplo 🌟<br>aunque no lo veas</h2>
-        <button onclick="nextPage()">Siguiente ⭐</button>
+        <button id="btn10">Siguiente ⭐</button>
     </div>
     
     <div id="page11" class="page">
         <h2>Me caes bien, Nahomi 😊<br>Mucho</h2>
-        <button onclick="nextPage()">Siguiente ⭐</button>
+        <button id="btn11">Siguiente ⭐</button>
     </div>
     
     <div id="page12" class="page">
         <h2>Por cómo me escuchas 👂<br>sé que vas a llegar lejos</h2>
-        <button onclick="nextPage()">Siguiente ⭐</button>
+        <button id="btn12">Siguiente ⭐</button>
     </div>
     
     <div id="page13" class="page">
         <h2>Tu forma de preguntar 🤔<br>curiosa, sin miedo a no saber</h2>
-        <button onclick="nextPage()">Siguiente ⭐</button>
+        <button id="btn13">Siguiente ⭐</button>
     </div>
     
     <div id="page14" class="page">
         <h2>Me gusta que existas 💚</h2>
-        <button onclick="nextPage()">Siguiente ⭐</button>
+        <button id="btn14">Siguiente ⭐</button>
     </div>
     
     <div id="page15" class="page">
         <h2>Y que no te rindas 💪<br>ni con el cansancio</h2>
-        <button onclick="nextPage()">Siguiente ⭐</button>
+        <button id="btn15">Siguiente ⭐</button>
     </div>
     
     <div id="page16" class="page">
         <h2>Sabes, a veces me das envidia 😌<br>pero buena</h2>
-        <button onclick="nextPage()">Siguiente ⭐</button>
+        <button id="btn16">Siguiente ⭐</button>
     </div>
     
     <div id="page17" class="page">
         <h2>Tu energía ⚡<br>aunque no nos hayamos visto…<br>se siente</h2>
-        <button onclick="nextPage()">Siguiente ⭐</button>
+        <button id="btn17">Siguiente ⭐</button>
     </div>
     
     <div id="page18" class="page">
         <h2>No necesito más<br>para saber que vales oro 🏆</h2>
-        <button onclick="nextPage()">Siguiente ⭐</button>
+        <button id="btn18">Siguiente ⭐</button>
     </div>
     
     <div id="page19" class="page">
         <h2>Que no cambies nunca 💫<br>Nahomi</h2>
-        <button onclick="nextPage()">Siguiente ⭐</button>
+        <button id="btn19">Siguiente ⭐</button>
     </div>
     
     <div id="page20" class="page">
@@ -414,18 +410,42 @@
     </div>
 
     <script>
-        let current = 1;
+        // JavaScript simplificado y funcional
+        let currentPage = 1;
+        const totalPages = 20;
         
-        // Mostrar la primera página al cargar
-        document.getElementById('page1').classList.add('active');
+        function showPage(pageNum) {
+            // Ocultar todas las páginas
+            for (let i = 1; i <= totalPages; i++) {
+                const page = document.getElementById('page' + i);
+                if (page) {
+                    page.classList.remove('visible');
+                }
+            }
+            
+            // Mostrar la página actual
+            const pageToShow = document.getElementById('page' + pageNum);
+            if (pageToShow) {
+                pageToShow.classList.add('visible');
+            }
+        }
         
         function nextPage() {
-            document.getElementById('page' + current).classList.remove('active');
-            current++;
-            if (current <= 20) {
-                setTimeout(() => {
-                    document.getElementById('page' + current).classList.add('active');
-                }, 100);
+            if (currentPage < totalPages) {
+                currentPage++;
+                showPage(currentPage);
+            }
+        }
+        
+        // Agregar event listeners a todos los botones
+        for (let i = 1; i < totalPages; i++) {
+            const btn = document.getElementById('btn' + i);
+            if (btn) {
+                btn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    nextPage();
+                });
             }
         }
         
@@ -471,15 +491,6 @@
         setInterval(createStar, 600);
         setInterval(createHeart, 800);
         setInterval(createParticle, 300);
-        
-        // Efecto de entrada inicial
-        window.addEventListener('load', () => {
-            document.body.style.opacity = '0';
-            setTimeout(() => {
-                document.body.style.transition = 'opacity 1s';
-                document.body.style.opacity = '1';
-            }, 100);
-        });
     </script>
 </body>
 </html>
